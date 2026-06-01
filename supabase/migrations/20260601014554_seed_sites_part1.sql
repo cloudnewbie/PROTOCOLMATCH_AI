@@ -1,0 +1,68 @@
+/*
+  # Seed Sites Data - Part 1 (Sites 1-50)
+
+  Inserts realistic clinical trial site data for the ProtocolMatch AI demo.
+  Covers major academic medical centers, research hospitals, and specialized
+  clinical research centers across the United States.
+
+  All metrics reflect realistic industry benchmarks:
+  - Enrollment velocity: 1-8 patients/month
+  - Activation days: 20-90 days
+  - Retention rate: 70-98%
+  - Diversity score: 0.40-0.95 (Simpson's index)
+  - Per-patient fee: $8,000-$25,000
+*/
+
+INSERT INTO sites (site_id, site_name, institution, city, state, latitude, longitude, therapeutic_areas, phases_conducted, avg_enrollment_velocity, avg_activation_days, retention_rate, diversity_score, per_patient_fee, total_trials_completed, principal_investigator, pi_email, status)
+VALUES
+('SITE-001','Stanford Medicine Clinical Research Center','Stanford University','Palo Alto','CA',37.4419,-122.1430,ARRAY['cardiology','oncology','neurology'],'{"Phase I","Phase II","Phase III"}',3.2,45,0.97,0.82,15000,87,'Dr. Sarah Chen','schen@stanford.edu','active'),
+('SITE-002','Mayo Clinic Rochester','Mayo Clinic','Rochester','MN',44.0234,-92.4652,ARRAY['cardiology','gastroenterology','endocrinology'],'{"Phase II","Phase III","Phase IV"}',4.8,32,0.95,0.71,13500,142,'Dr. Michael Roberts','mroberts@mayo.edu','active'),
+('SITE-003','Cleveland Clinic Research Center','Cleveland Clinic','Cleveland','OH',41.5037,-81.6226,ARRAY['cardiology','oncology','pulmonology'],'{"Phase II","Phase III"}',3.9,38,0.93,0.76,12800,98,'Dr. Jennifer Park','jpark@ccf.org','active'),
+('SITE-004','Johns Hopkins Hospital CRC','Johns Hopkins University','Baltimore','MD',39.2976,-76.5929,ARRAY['oncology','neurology','infectious_disease'],'{"Phase I","Phase II","Phase III"}',2.8,55,0.91,0.88,18000,76,'Dr. David Kim','dkim@jhmi.edu','active'),
+('SITE-005','Massachusetts General Hospital','Harvard Medical School','Boston','MA',42.3631,-71.0686,ARRAY['cardiology','neurology','oncology'],'{"Phase I","Phase II","Phase III","Phase IV"}',5.1,28,0.96,0.79,17500,165,'Dr. Amanda Torres','atorres@mgh.harvard.edu','active'),
+('SITE-006','UCSF Medical Center','UC San Francisco','San Francisco','CA',37.7631,-122.4576,ARRAY['oncology','neurology','immunology'],'{"Phase I","Phase II","Phase III"}',4.2,41,0.94,0.91,19000,112,'Dr. Kevin Nguyen','knguyen@ucsf.edu','active'),
+('SITE-007','University of Michigan Medical Center','University of Michigan','Ann Arbor','MI',42.2814,-83.7483,ARRAY['cardiology','endocrinology','rheumatology'],'{"Phase II","Phase III","Phase IV"}',3.6,44,0.92,0.74,11500,89,'Dr. Lisa Anderson','landerson@umich.edu','active'),
+('SITE-008','Brigham and Women''s Hospital','Harvard Medical School','Boston','MA',42.3355,-71.1079,ARRAY['cardiology','immunology','pulmonology'],'{"Phase II","Phase III"}',4.5,35,0.95,0.81,16000,128,'Dr. Thomas Wright','twright@bwh.harvard.edu','active'),
+('SITE-009','Duke University Medical Center','Duke University','Durham','NC',35.9940,-78.9440,ARRAY['oncology','cardiology','neurology'],'{"Phase I","Phase II","Phase III"}',3.3,48,0.90,0.83,14000,103,'Dr. Patricia Davis','pdavis@duke.edu','active'),
+('SITE-010','University of Pennsylvania','UPenn Medicine','Philadelphia','PA',39.9496,-75.1968,ARRAY['oncology','immunology','endocrinology'],'{"Phase I","Phase II","Phase III","Phase IV"}',4.1,39,0.93,0.85,15500,94,'Dr. Robert Martinez','rmartinez@upenn.edu','active'),
+('SITE-011','Northwestern Memorial Hospital','Northwestern University','Chicago','IL',41.8953,-87.6214,ARRAY['cardiology','neurology','psychiatry'],'{"Phase II","Phase III"}',3.8,42,0.91,0.78,13000,71,'Dr. Elizabeth Johnson','ejohnson@nm.org','active'),
+('SITE-012','Vanderbilt University Medical Center','Vanderbilt University','Nashville','TN',36.1627,-86.7816,ARRAY['oncology','cardiology','endocrinology'],'{"Phase II","Phase III","Phase IV"}',4.3,37,0.94,0.72,12500,88,'Dr. William Brown','wbrown@vumc.org','active'),
+('SITE-013','Columbia University Irving Medical Center','Columbia University','New York','NY',40.8399,-73.9402,ARRAY['neurology','psychiatry','cardiology'],'{"Phase I","Phase II","Phase III"}',2.9,58,0.89,0.89,20000,67,'Dr. Maria Garcia','mgarcia@columbia.edu','active'),
+('SITE-014','University of Washington Medical Center','University of Washington','Seattle','WA',47.6495,-122.3085,ARRAY['oncology','immunology','infectious_disease'],'{"Phase I","Phase II","Phase III"}',3.5,46,0.92,0.77,14500,82,'Dr. James Wilson','jwilson@uw.edu','active'),
+('SITE-015','Emory University Hospital','Emory University','Atlanta','GA',33.7990,-84.3249,ARRAY['cardiology','oncology','neurology'],'{"Phase II","Phase III","Phase IV"}',4.7,33,0.95,0.87,11000,119,'Dr. Susan Lee','slee@emory.edu','active'),
+('SITE-016','UCSD Health System','UC San Diego','La Jolla','CA',32.8723,-117.2195,ARRAY['oncology','neurology','dermatology'],'{"Phase I","Phase II","Phase III"}',3.7,43,0.93,0.86,16500,91,'Dr. Andrew Chen','achen@ucsd.edu','active'),
+('SITE-017','Indiana University Health','Indiana University','Indianapolis','IN',39.7684,-86.1580,ARRAY['oncology','cardiology','gastroenterology'],'{"Phase II","Phase III"}',4.0,40,0.91,0.69,10500,76,'Dr. Nancy Taylor','ntaylor@iuhealth.org','active'),
+('SITE-018','University of Colorado Hospital','CU Anschutz','Aurora','CO',39.7445,-104.8388,ARRAY['oncology','endocrinology','pulmonology'],'{"Phase I","Phase II","Phase III"}',3.4,47,0.90,0.73,13500,65,'Dr. Daniel Harris','dharris@uchealth.org','active'),
+('SITE-019','Oregon Health & Science University','OHSU','Portland','OR',45.4971,-122.6856,ARRAY['neurology','oncology','cardiology'],'{"Phase I","Phase II","Phase III"}',2.6,61,0.88,0.75,15000,58,'Dr. Michelle White','mwhite@ohsu.edu','active'),
+('SITE-020','Wake Forest Baptist Medical Center','Wake Forest University','Winston-Salem','NC',36.1560,-80.3456,ARRAY['cardiology','oncology','endocrinology'],'{"Phase II","Phase III","Phase IV"}',3.9,41,0.92,0.71,11500,84,'Dr. Christopher Moore','cmoore@wakehealth.edu','active'),
+('SITE-021','University of Texas Southwestern','UT Southwestern','Dallas','TX',32.8125,-96.8428,ARRAY['oncology','cardiology','nephrology'],'{"Phase I","Phase II","Phase III"}',4.6,34,0.94,0.80,12000,97,'Dr. Jennifer Thompson','jthompson@utsouthwestern.edu','active'),
+('SITE-022','Weill Cornell Medicine','Cornell University','New York','NY',40.7649,-73.9568,ARRAY['cardiology','oncology','neurology'],'{"Phase I","Phase II","Phase III","Phase IV"}',3.1,52,0.91,0.84,21000,73,'Dr. Richard Jackson','rjackson@weillcornell.edu','active'),
+('SITE-023','University of Pittsburgh Medical Center','UPMC','Pittsburgh','PA',40.4406,-79.9959,ARRAY['oncology','cardiology','transplant'],'{"Phase II","Phase III"}',4.2,38,0.93,0.73,12500,108,'Dr. Laura Scott','lscott@upmc.edu','active'),
+('SITE-024','Roswell Park Cancer Institute','Roswell Park','Buffalo','NY',42.9010,-78.8665,ARRAY['oncology'],'{"Phase I","Phase II","Phase III"}',5.3,30,0.96,0.76,14000,138,'Dr. Mark Adams','madams@roswellpark.org','active'),
+('SITE-025','MD Anderson Cancer Center','UT MD Anderson','Houston','TX',29.7068,-95.3975,ARRAY['oncology'],'{"Phase I","Phase II","Phase III","Phase IV"}',6.8,25,0.97,0.82,16000,215,'Dr. Grace Hernandez','ghernandez@mdanderson.org','active'),
+('SITE-026','Memorial Sloan Kettering','MSK Cancer Center','New York','NY',40.7645,-73.9560,ARRAY['oncology'],'{"Phase I","Phase II","Phase III"}',5.9,28,0.96,0.87,22000,189,'Dr. Henry Clark','hclark@mskcc.org','active'),
+('SITE-027','Dana-Farber Cancer Institute','Harvard Medical School','Boston','MA',42.3375,-71.1063,ARRAY['oncology','immunology'],'{"Phase I","Phase II","Phase III"}',5.4,31,0.95,0.83,19500,172,'Dr. Barbara Lewis','blewis@dfci.harvard.edu','active'),
+('SITE-028','City of Hope Medical Center','City of Hope','Duarte','CA',34.1341,-117.9751,ARRAY['oncology','endocrinology'],'{"Phase I","Phase II","Phase III"}',4.8,35,0.94,0.88,15000,124,'Dr. Steven Robinson','srobinson@coh.org','active'),
+('SITE-029','Tampa General Hospital Research','University of South Florida','Tampa','FL',27.9395,-82.4656,ARRAY['cardiology','oncology','neurology'],'{"Phase II","Phase III","Phase IV"}',3.7,44,0.91,0.80,10500,78,'Dr. Karen Young','kyoung@tgh.org','active'),
+('SITE-030','Baptist Health Research Institute','Baptist Health','Miami','FL',25.7617,-80.1918,ARRAY['cardiology','endocrinology','infectious_disease'],'{"Phase II","Phase III","Phase IV"}',4.3,37,0.93,0.92,11500,91,'Dr. Carlos Flores','cflores@baptisthealth.net','active'),
+('SITE-031','University of Minnesota Medical Center','University of Minnesota','Minneapolis','MN',44.9740,-93.2277,ARRAY['cardiology','oncology','transplant'],'{"Phase I","Phase II","Phase III"}',3.5,46,0.92,0.70,12000,82,'Dr. Patricia Nelson','pnelson@umn.edu','active'),
+('SITE-032','Yale New Haven Hospital','Yale University','New Haven','CT',41.3082,-72.9398,ARRAY['oncology','cardiology','neurology'],'{"Phase I","Phase II","Phase III"}',3.2,49,0.91,0.80,17000,75,'Dr. George Mitchell','gmitchell@yale.edu','active'),
+('SITE-033','Cedars-Sinai Medical Center','Cedars-Sinai','Los Angeles','CA',34.0750,-118.3801,ARRAY['cardiology','oncology','gastroenterology'],'{"Phase II","Phase III","Phase IV"}',4.4,36,0.94,0.89,18000,109,'Dr. Amy Perez','aperez@cshs.org','active'),
+('SITE-034','NYU Langone Health','New York University','New York','NY',40.7420,-73.9742,ARRAY['oncology','neurology','dermatology'],'{"Phase I","Phase II","Phase III"}',3.6,45,0.92,0.88,20500,86,'Dr. Christopher Turner','cturner@nyulangone.org','active'),
+('SITE-035','Rush University Medical Center','Rush University','Chicago','IL',41.8738,-87.6710,ARRAY['neurology','rheumatology','cardiology'],'{"Phase II","Phase III"}',3.8,42,0.91,0.82,12500,71,'Dr. Sandra Phillips','sphillips@rush.edu','active'),
+('SITE-036','University of Arizona Medical Center','University of Arizona','Tucson','AZ',32.2312,-110.9519,ARRAY['oncology','cardiology','pulmonology'],'{"Phase II","Phase III"}',3.3,48,0.90,0.78,10000,64,'Dr. Raymond Campbell','rcampbell@uahealth.com','active'),
+('SITE-037','Rhode Island Hospital','Brown University','Providence','RI',41.8180,-71.4139,ARRAY['cardiology','neurology','endocrinology'],'{"Phase II","Phase III"}',2.8,54,0.89,0.73,13000,52,'Dr. Joyce Parker','jparker@lifespan.org','active'),
+('SITE-038','Medical University of South Carolina','MUSC','Charleston','SC',32.7765,-79.9539,ARRAY['oncology','cardiology','nephrology'],'{"Phase II","Phase III","Phase IV"}',3.6,43,0.92,0.75,10500,79,'Dr. Lawrence Evans','levans@musc.edu','active'),
+('SITE-039','University of Kentucky Medical Center','University of Kentucky','Lexington','KY',38.0318,-84.5071,ARRAY['oncology','cardiology','neurology'],'{"Phase II","Phase III"}',3.4,47,0.90,0.68,9500,67,'Dr. Beverly Collins','bcollins@uky.edu','active'),
+('SITE-040','Ohio State Wexner Medical Center','Ohio State University','Columbus','OH',39.9982,-83.0175,ARRAY['oncology','cardiology','endocrinology'],'{"Phase I","Phase II","Phase III"}',4.1,39,0.93,0.74,11500,96,'Dr. Harold Stewart','hstewart@osumc.edu','active'),
+('SITE-041','Penn State Hershey Medical Center','Penn State','Hershey','PA',40.2787,-76.6525,ARRAY['oncology','cardiology','gastroenterology'],'{"Phase II","Phase III"}',3.2,50,0.90,0.68,11000,63,'Dr. Denise Morris','dmorris@pennstatehealth.psu.edu','active'),
+('SITE-042','University of Iowa Hospitals','University of Iowa','Iowa City','IA',41.6611,-91.5303,ARRAY['oncology','cardiology','pulmonology'],'{"Phase II","Phase III"}',3.0,53,0.89,0.65,9000,58,'Dr. Kenneth Rogers','krogers@uiowa.edu','active'),
+('SITE-043','University of Kansas Medical Center','University of Kansas','Kansas City','KS',39.0627,-94.6037,ARRAY['oncology','neurology','cardiology'],'{"Phase II","Phase III"}',2.9,55,0.89,0.67,9500,54,'Dr. Judith Reed','jreed@kumc.edu','active'),
+('SITE-044','Baylor College of Medicine','Baylor','Houston','TX',29.7091,-95.3978,ARRAY['cardiology','oncology','genetics'],'{"Phase I","Phase II","Phase III"}',4.0,41,0.92,0.81,13000,88,'Dr. Timothy Cook','tcook@bcm.edu','active'),
+('SITE-045','University of Florida Health','University of Florida','Gainesville','FL',29.6436,-82.3549,ARRAY['cardiology','oncology','neurology'],'{"Phase II","Phase III","Phase IV"}',3.8,43,0.91,0.74,10500,79,'Dr. Shirley Bailey','sbailey@ufl.edu','active'),
+('SITE-046','Virginia Mason Medical Center','Virginia Mason','Seattle','WA',47.6111,-122.3272,ARRAY['oncology','immunology','rheumatology'],'{"Phase II","Phase III"}',3.1,51,0.90,0.72,14500,60,'Dr. Jerome Bell','jbell@virginiamason.org','active'),
+('SITE-047','Ochsner Medical Center','Ochsner Health','New Orleans','LA',29.9511,-90.1135,ARRAY['cardiology','oncology','infectious_disease'],'{"Phase II","Phase III","Phase IV"}',3.9,42,0.91,0.83,10000,82,'Dr. Doris Cooper','dcooper@ochsner.org','active'),
+('SITE-048','University of New Mexico Hospital','University of New Mexico','Albuquerque','NM',35.0844,-106.6504,ARRAY['oncology','cardiology','infectious_disease'],'{"Phase II","Phase III"}',2.5,63,0.87,0.86,9000,47,'Dr. Aaron Richardson','arichardson@salud.unm.edu','active'),
+('SITE-049','Dartmouth-Hitchcock Medical Center','Dartmouth College','Lebanon','NH',43.6422,-72.2912,ARRAY['oncology','cardiology','neurology'],'{"Phase II","Phase III"}',2.7,57,0.89,0.64,12500,56,'Dr. Mildred Cox','mcox@hitchcock.org','active'),
+('SITE-050','Geisinger Medical Center','Geisinger','Danville','PA',41.0368,-76.6076,ARRAY['cardiology','oncology','genetics'],'{"Phase II","Phase III","Phase IV"}',3.6,44,0.92,0.63,9500,84,'Dr. Jose Howard','jhoward@geisinger.edu','active')
+ON CONFLICT (site_id) DO NOTHING;
