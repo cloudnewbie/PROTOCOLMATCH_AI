@@ -392,7 +392,7 @@ export default function AnalysisPage({ session, protocolId, onBack, onSignOut }:
       }
       return [...prev, newSurvey];
     });
-    novus.feasibilitySurveySent(siteScore.site_id, siteScore.site?.site_name || '', protocol?.protocol_number || '');
+    novus.feasibilitySurveySent(siteScore.site_id, siteScore.site?.site_name || '', protocol?.protocol_number || '', siteScore.rank_position, siteScore.total_score, siteScore.site?.pi_email || '');
     setSelectedSite(null);
   };
 
@@ -449,8 +449,9 @@ export default function AnalysisPage({ session, protocolId, onBack, onSignOut }:
             <button
               onClick={() => {
                 const top20 = sortedScores.slice(0, 20);
-                top20.forEach(s => !surveysSent.has(s.site_id) && sendSurvey(s));
-                novus.bulkSurveysSent(top20.filter(s => !surveysSent.has(s.site_id)).length, protocol?.protocol_number || '');
+                const unsent = top20.filter(s => !surveysSent.has(s.site_id));
+                unsent.forEach(s => sendSurvey(s));
+                novus.bulkSurveysSent(unsent.length, protocol?.protocol_number || '', surveysSent.size, top20.length);
               }}
               className="flex items-center gap-2 text-sm text-slate-300 hover:text-white border border-slate-700 hover:border-slate-600 px-4 py-2 rounded-xl transition-colors"
             >
@@ -459,7 +460,7 @@ export default function AnalysisPage({ session, protocolId, onBack, onSignOut }:
             </button>
             <button className="flex items-center gap-2 text-sm bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-xl transition-colors"
               onClick={() => {
-                novus.reportExported(protocol?.protocol_number || '', 'pdf');
+                novus.reportExported(protocol?.protocol_number || '', 'html', Math.min(10, sortedScores.length), surveysSent.size, highRisk);
                 exportReport(protocol, sortedScores, surveysSent);
               }}
             >
@@ -595,7 +596,7 @@ export default function AnalysisPage({ session, protocolId, onBack, onSignOut }:
                       className="border-b border-slate-800/50 hover:bg-slate-800/30 cursor-pointer transition-colors"
                       onClick={() => {
                         setSelectedSite(s);
-                        novus.siteDetailViewed(s.site?.site_name || s.site_id, s.rank_position, s.total_score);
+                        novus.siteDetailViewed(s.site?.site_name || s.site_id, s.rank_position, s.total_score, protocol?.protocol_number || '', s.risks.length, s.matching_patients, s.site?.city || '', s.site?.state || '');
                       }}
                     >
                       <td className="px-4 py-4">
@@ -803,12 +804,14 @@ export default function AnalysisPage({ session, protocolId, onBack, onSignOut }:
                           value={survey.status}
                           onChange={async (e) => {
                             const newStatus = e.target.value as FeasibilitySurvey['status'];
+                            const oldStatus = survey.status;
                             await supabase.from('feasibility_surveys')
                               .update({ status: newStatus, responded_at: newStatus === 'responded' ? new Date().toISOString() : null })
                               .eq('protocol_id', protocolId)
                               .eq('site_id', survey.site_id);
                             setSurveysData(prev => prev.map(s => s.site_id === survey.site_id ? { ...s, status: newStatus } : s));
                             setSurveyStatuses(prev => ({ ...prev, [survey.site_id]: newStatus }));
+                            novus.surveyStatusUpdated(survey.site_id, survey.site?.site_name || survey.site_id, protocol?.protocol_number || '', oldStatus, newStatus, survey.recipient_email || '');
                           }}
                           className="text-xs bg-slate-800 border border-slate-700 text-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-cyan-500 cursor-pointer"
                         >

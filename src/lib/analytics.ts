@@ -107,32 +107,39 @@ function track(eventName: string, properties?: Record<string, unknown>) {
 
 export const novus = {
   // Auth
-  signupStarted: () => track('Signup Started'),
-  signupCompleted: (email: string) => track('Signup Completed', { email }),
+  signupStarted: (email: string, hasCompany: boolean, hasFullName: boolean) =>
+    track('Signup Started', { email, has_company: hasCompany, has_full_name: hasFullName }),
+  signupCompleted: (email: string, company: string, fullNameProvided: boolean) =>
+    track('Signup Completed', { email, company, full_name_provided: fullNameProvided }),
+  signupFailed: (email: string, errorMessage: string, hasCompany: boolean, hasFullName: boolean) =>
+    track('Signup Failed', { email, error_message: errorMessage, has_company: hasCompany, has_full_name: hasFullName }),
   loginCompleted: (email: string) => track('Login Completed', { email }),
+  loginFailed: (email: string, errorMessage: string) =>
+    track('Login Failed', { email, error_message: errorMessage }),
 
   // Protocol workflow
-  protocolUploadStarted: () => track('Protocol Upload Started'),
-  sampleProtocolSelected: (protocolNumber: string) =>
-    track('Sample Protocol Selected', { protocol_number: protocolNumber }),
-  analysisStarted: (protocolNumber: string, phase: string | null) =>
-    track('Analysis Started', { protocol_number: protocolNumber, phase }),
-  analysisCompleted: (protocolNumber: string, sitesScored: number, topScore: number) =>
-    track('Analysis Completed', {
-      protocol_number: protocolNumber,
-      sites_scored: sitesScored,
-      top_score: topScore,
-    }),
+  protocolUploadStarted: (fileName: string, fileSizeMb: number, uploadMethod: string) =>
+    track('Protocol Upload Started', { file_name: fileName, file_size_mb: fileSizeMb, upload_method: uploadMethod }),
+  sampleProtocolSelected: (protocolNumber: string, indication: string, phase: string, targetEnrollment: number) =>
+    track('Sample Protocol Selected', { protocol_number: protocolNumber, indication, phase, target_enrollment: targetEnrollment }),
+  analysisStarted: (protocolNumber: string, phase: string | null, source: string, targetEnrollment: number, indication: string, durationMonths: number) =>
+    track('Analysis Started', { protocol_number: protocolNumber, phase, source, target_enrollment: targetEnrollment, indication, duration_months: durationMonths }),
+  analysisCompleted: (protocolNumber: string, sitesScored: number, topScore: number, phase: string | null, indication: string, targetEnrollment: number) =>
+    track('Analysis Completed', { protocol_number: protocolNumber, sites_scored: sitesScored, top_score: topScore, phase, indication, target_enrollment: targetEnrollment }),
+  analysisFailed: (protocolNumber: string, phase: string | null, errorMessage: string, source: string, targetEnrollment: number, indication: string) =>
+    track('Analysis Failed', { protocol_number: protocolNumber, phase, error_message: errorMessage, source, target_enrollment: targetEnrollment, indication }),
 
   // Results interaction
-  siteDetailViewed: (siteName: string, rank: number, score: number) =>
-    track('Site Detail Viewed', { site_name: siteName, rank, score }),
-  reportExported: (protocolNumber: string, format: string) =>
-    track('Report Exported', { protocol_number: protocolNumber, format }),
-  feasibilitySurveySent: (siteId: string, siteName: string, protocolNumber: string) =>
-    track('Feasibility Survey Sent', { site_id: siteId, site_name: siteName, protocol_number: protocolNumber }),
-  bulkSurveysSent: (count: number, protocolNumber: string) =>
-    track('Bulk Surveys Sent', { count, protocol_number: protocolNumber }),
+  siteDetailViewed: (siteName: string, rank: number, score: number, protocolNumber: string, riskCount: number, matchingPatients: number, city: string, state: string) =>
+    track('Site Detail Viewed', { site_name: siteName, rank, score, protocol_number: protocolNumber, risk_count: riskCount, matching_patients: matchingPatients, city, state }),
+  reportExported: (protocolNumber: string, format: string, sitesInReport: number, surveysSentCount: number, highRiskSiteCount: number) =>
+    track('Report Exported', { protocol_number: protocolNumber, format, sites_in_report: sitesInReport, surveys_sent_count: surveysSentCount, high_risk_site_count: highRiskSiteCount }),
+  feasibilitySurveySent: (siteId: string, siteName: string, protocolNumber: string, siteRank: number, siteScore: number, recipientEmail: string) =>
+    track('Feasibility Survey Sent', { site_id: siteId, site_name: siteName, protocol_number: protocolNumber, site_rank: siteRank, site_score: siteScore, recipient_email: recipientEmail }),
+  bulkSurveysSent: (count: number, protocolNumber: string, previouslySentCount: number, totalSitesTargeted: number) =>
+    track('Bulk Surveys Sent', { count, protocol_number: protocolNumber, previously_sent_count: previouslySentCount, total_sites_targeted: totalSitesTargeted }),
+  surveyStatusUpdated: (siteId: string, siteName: string, protocolNumber: string, oldStatus: string, newStatus: string, recipientEmail: string) =>
+    track('Survey Status Updated', { site_id: siteId, site_name: siteName, protocol_number: protocolNumber, old_status: oldStatus, new_status: newStatus, recipient_email: recipientEmail }),
 
   // Navigation
   dashboardViewed: () => track('Dashboard Viewed'),

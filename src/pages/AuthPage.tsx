@@ -25,21 +25,23 @@ export default function AuthPage({ mode, onModeChange, onSuccess, onBack }: Auth
     setError(null);
 
     if (mode === 'signup') {
-      novus.signupStarted();
+      novus.signupStarted(email, !!company, !!fullName);
       const { error } = await supabase.auth.signUp({
         email,
         password,
         options: { data: { full_name: fullName, company } },
       });
       if (error) {
+        novus.signupFailed(email, error.message, !!company, !!fullName);
         setError(error.message);
       } else {
-        novus.signupCompleted(email);
+        novus.signupCompleted(email, company, !!fullName);
         onSuccess();
       }
     } else {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) {
+        novus.loginFailed(email, error.message);
         setError(error.message);
       } else {
         novus.loginCompleted(email);
