@@ -30,7 +30,7 @@ interface PendoOptions {
   };
 }
 
-const API_KEY = import.meta.env.VITE_NOVUS_API_KEY as string | undefined;
+const API_KEY = 'bece2dec-f412-4945-b3c9-559c7c0d13ab';
 
 // Load the Pendo/Novus agent script once
 function loadNovusScript(apiKey: string) {
@@ -41,7 +41,7 @@ function loadNovusScript(apiKey: string) {
     const o = (p as unknown as Record<string, unknown>);
     o[d] = o[d] || { _q: [] as unknown[] };
     const obj = o[d] as { _q: unknown[]; [key: string]: unknown };
-    const v = ['initialize', 'identify', 'updateOptions', 'pageLoad', 'track'];
+    const v = ['initialize', 'identify', 'updateOptions', 'pageLoad', 'track', 'trackAgent'];
     for (let w = 0; w < v.length; w++) {
       (function (m: string) {
         obj[m] = obj[m] || function (...args: unknown[]) {
