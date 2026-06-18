@@ -28,14 +28,14 @@ export default function NewAnalysisPage({ session, onBack, onComplete, onSignOut
   const [showAllCriteria, setShowAllCriteria] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleFile = (f: File) => {
+  const handleFile = (f: File, uploadMethod: string) => {
     if (!f.name.toLowerCase().endsWith('.pdf')) {
       setError('Please upload a PDF file');
       return;
     }
     setFile(f);
     setError(null);
-    novus.protocolUploadStarted();
+    novus.protocolUploadStarted(f.name, Number((f.size / 1024 / 1024).toFixed(2)), uploadMethod);
     setStep('form');
   };
 
@@ -43,14 +43,14 @@ export default function NewAnalysisPage({ session, onBack, onComplete, onSignOut
     e.preventDefault();
     setDragOver(false);
     const f = e.dataTransfer.files[0];
-    if (f) handleFile(f);
+    if (f) handleFile(f, 'drag_and_drop');
   }, []);
 
   const selectSampleProtocol = (idx: number) => {
     setSelectedSample(idx);
     setFile(null);
     setError(null);
-    novus.sampleProtocolSelected(SAMPLE_PROTOCOLS[idx].protocol_number || `Sample-${idx + 1}`);
+    novus.sampleProtocolSelected(SAMPLE_PROTOCOLS[idx].protocol_number || `Sample-${idx + 1}`, SAMPLE_PROTOCOLS[idx].indication || '', SAMPLE_PROTOCOLS[idx].phase || '', SAMPLE_PROTOCOLS[idx].target_enrollment || 0);
     setStep('form');
   };
 
@@ -85,7 +85,7 @@ export default function NewAnalysisPage({ session, onBack, onComplete, onSignOut
 
       if (insertError || !protocol) throw insertError || new Error('Failed to create protocol');
 
-      novus.analysisStarted(protocol.protocol_number, sampleData.phase || null);
+      novus.analysisStarted(protocol.protocol_number, sampleData.phase || null, file ? 'upload' : 'sample', sampleData.target_enrollment || 100, sampleData.indication || '', sampleData.duration_months || 24);
 
       // Simulate AI parsing steps
       for (let i = 0; i < PARSING_STEPS.length; i++) {
@@ -137,7 +137,7 @@ export default function NewAnalysisPage({ session, onBack, onComplete, onSignOut
       // Mark protocol as analyzed
       await supabase.from('protocols').update({ status: 'analyzed', parsed_at: new Date().toISOString() }).eq('id', protocol.id);
 
-      novus.analysisCompleted(protocol.protocol_number, sites.length, topScores[0]?.total_score || 0);
+      novus.analysisCompleted(protocol.protocol_number, sites.length, topScores[0]?.total_score || 0, sampleData.phase || null, sampleData.indication || '', sampleData.target_enrollment || 100);
 
       // Log audit
       await supabase.from('audit_logs').insert({
@@ -152,6 +152,7 @@ export default function NewAnalysisPage({ session, onBack, onComplete, onSignOut
       setStep('done');
       setTimeout(() => onComplete(protocol.id), 1200);
     } catch (err) {
+      novus.analysisFailed(sampleData.protocol_number || 'CUSTOM-001', sampleData.phase || null, (err as Error).message || 'Unknown error', file ? 'upload' : 'sample', sampleData.target_enrollment || 100, sampleData.indication || '');
       setError((err as Error).message || 'Analysis failed. Please try again.');
       setStep('form');
     }
@@ -192,7 +193,7 @@ export default function NewAnalysisPage({ session, onBack, onComplete, onSignOut
                   : 'border-slate-700 hover:border-slate-600 hover:bg-slate-900/40'
               }`}
             >
-              <input ref={fileInputRef} type="file" accept=".pdf" className="hidden" onChange={e => e.target.files?.[0] && handleFile(e.target.files[0])} />
+              <input ref={fileInputRef} type="file" accept=".pdf" className="hidden" onChange={e => e.target.files?.[0] && handleFile(e.target.files[0], 'browse')} />
               <div className="w-14 h-14 bg-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <Upload size={24} className="text-cyan-400" />
               </div>
